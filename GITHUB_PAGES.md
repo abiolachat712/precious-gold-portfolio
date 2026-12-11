@@ -20,17 +20,19 @@ The included workflow at `.github/workflows/github-pages.yml` is manual-only (`w
 
 All browser-loaded images are local under `client/public/images/`, including the conceptual nurse/stethoscope hero image and the architectural editorial image. The build also emits the route manifest and the platform-config placeholder required by the existing app entrypoint.
 
-## Contact form limitation
+## Contact form and Vercel deployment
 
-GitHub Pages serves static files only. It cannot run the existing Express/tRPC server, receive a private API key, write to MySQL, send email through Resend, or provide server-side spam protection. The current form therefore remains the existing preview-only behavior on a GitHub Pages deployment; it does not claim that messages were delivered.
+The contact form now submits to `api/send-email.ts`, a Vercel-compatible serverless function using the Resend SDK. Vercel builds the existing Vite UI with `vercel.json` and serves the API at `/api/send-email`.
 
-For real delivery, keep the frontend on GitHub Pages and connect the form to a separate HTTPS serverless or server endpoint. That endpoint should:
+In the Vercel project settings, add these server-side environment variables for the Production, Preview and Development environments as appropriate:
 
-1. Validate and normalize name, email, subject and message on the server.
-2. Reject the honeypot field and apply IP/email rate limiting (and optionally Cloudflare Turnstile).
-3. Store the submission in a durable database.
-4. Call Resend from the server with `RESEND_API_KEY` kept in the hosting provider's secret manager.
-5. Send to `pg5711510@gmail.com` with the visitor's email as `Reply-To` and a verified Resend sender address.
-6. Return success to the browser only after both persistence and email delivery succeed; return a truthful error otherwise.
+```text
+RESEND_API_KEY=re_...
+RESEND_FROM_EMAIL=Precious Gold <verified-sender@example.com>
+```
 
-Never put the Resend key, database credentials or email passwords in this repository or in browser JavaScript. The current Manus project already contains the server-side scaffold and managed server/database configuration for a future secure endpoint, but GitHub Pages will not execute it.
+The sender domain/address must be verified in Resend. The function validates all fields server-side, rejects a hidden honeypot value, limits requests per client IP in the warm serverless instance, restricts cross-origin requests, and sends to `pg5711510@gmail.com` with the visitor's email as `Reply-To`. The browser displays success only after the Resend request succeeds; it displays an error for validation, configuration or delivery failures.
+
+GitHub Pages still serves static files only and cannot execute this API function. If the UI remains on GitHub Pages, set the public build variable `VITE_CONTACT_API_URL` to the deployed Vercel endpoint and add the GitHub Pages origin to a comma-separated `CONTACT_ALLOWED_ORIGINS` Vercel variable; the current implementation defaults to same-origin `/api/send-email` for Vercel deployments. For stronger distributed rate limiting or submission persistence, add a managed store such as Upstash/Redis or a database; the included in-memory limiter is intentionally basic and can reset between serverless instances.
+
+Never put `RESEND_API_KEY` or other private credentials in this repository or in browser JavaScript. Email delivery has not been claimed as tested until the Vercel environment variables are configured and a real test submission succeeds.
