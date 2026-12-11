@@ -64,26 +64,37 @@ export default function Home() {
     setFormStatus("sending");
     setFormMessage("");
     const formData = new FormData(form);
-    const endpoint = import.meta.env.VITE_CONTACT_API_URL || `${import.meta.env.BASE_URL}api/send-email`;
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setFormStatus("error");
+      setFormMessage("The contact form is not configured yet. Please try again later.");
+      return;
+    }
+
+    const email = String(formData.get("email") || "");
+    const payload = new FormData();
+    payload.append("access_key", accessKey);
+    payload.append("name", String(formData.get("full-name") || ""));
+    payload.append("email", email);
+    payload.append("replyto", email);
+    payload.append("subject", String(formData.get("subject") || ""));
+    payload.append("message", String(formData.get("message") || ""));
+    payload.append("from_name", "Precious Gold Portfolio");
+    const botcheck = formData.get("botcheck");
+    if (botcheck) payload.append("botcheck", String(botcheck));
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("full-name"),
-          email: formData.get("email"),
-          subject: formData.get("subject"),
-          message: formData.get("message"),
-          website: formData.get("website"),
-        }),
+        body: payload,
       });
-      const result = (await response.json()) as { success?: boolean; message?: string };
+      const result = (await response.json()) as { success?: boolean; message?: string; body?: { message?: string } };
+      const resultMessage = result.message || result.body?.message;
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Your message could not be sent.");
+        throw new Error(resultMessage || "Your message could not be sent.");
       }
       setFormStatus("success");
-      setFormMessage(result.message || "Your message has been sent successfully.");
+      setFormMessage(resultMessage || "Your message has been sent successfully.");
       form.reset();
     } catch (error) {
       setFormStatus("error");
@@ -149,7 +160,7 @@ export default function Home() {
           <div className="portfolio-note"><Quote size={18} strokeWidth={1.2} /><span>Nothing fabricated. Every milestone earned.</span></div>
         </section>
 
-        <section className="contact-section" id="contact"><div className="contact-deco" aria-hidden="true"><span /></div><div className="section contact-grid"><div className="contact-copy reveal-left" data-reveal><p className="eyebrow">05 / Contact</p><h2>Let's start<br /><em>a conversation.</em></h2><p className="contact-lede">For thoughtful questions, kind words or a note about the road ahead.</p><div className="contact-footer-note"><span className="gold-dot" /> General personal contact · not a clinical or appointment service</div></div><form className="contact-form reveal-right" data-reveal onSubmit={handleSubmit} noValidate><div className="form-row"><label htmlFor="full-name">Full name</label><input id="full-name" name="full-name" type="text" autoComplete="name" placeholder="Your name" required /></div><div className="form-row"><label htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></div><div className="form-row"><label htmlFor="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What would you like to say?" required /></div><div className="form-row"><label htmlFor="message">Message</label><textarea id="message" name="message" rows={4} placeholder="Write a thoughtful note..." required /></div><input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} /><div className="form-submit-row"><button className="button button-primary" type="submit" disabled={formStatus === "sending"}>{formStatus === "sending" ? "Sending..." : "Send Message"} <MoveRight size={16} strokeWidth={1.5} /></button><span className="form-disclaimer">Messages are sent securely.</span></div>{(formStatus === "success" || formStatus === "error") && <p className={`form-feedback ${formStatus === "success" ? "is-ready" : "is-error"}`} role={formStatus === "success" ? "status" : "alert"}>{formMessage}</p>}</form></div></section>
+        <section className="contact-section" id="contact"><div className="contact-deco" aria-hidden="true"><span /></div><div className="section contact-grid"><div className="contact-copy reveal-left" data-reveal><p className="eyebrow">05 / Contact</p><h2>Let's start<br /><em>a conversation.</em></h2><p className="contact-lede">For thoughtful questions, kind words or a note about the road ahead.</p><div className="contact-footer-note"><span className="gold-dot" /> General personal contact · not a clinical or appointment service</div></div><form className="contact-form reveal-right" data-reveal onSubmit={handleSubmit} noValidate><div className="form-row"><label htmlFor="full-name">Full name</label><input id="full-name" name="full-name" type="text" autoComplete="name" placeholder="Your name" required /></div><div className="form-row"><label htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></div><div className="form-row"><label htmlFor="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What would you like to say?" required /></div><div className="form-row"><label htmlFor="message">Message</label><textarea id="message" name="message" rows={4} placeholder="Write a thoughtful note..." required /></div><input name="botcheck" type="checkbox" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} /><div className="form-submit-row"><button className="button button-primary" type="submit" disabled={formStatus === "sending"}>{formStatus === "sending" ? "Sending..." : "Send Message"} <MoveRight size={16} strokeWidth={1.5} /></button><span className="form-disclaimer">Messages are sent securely.</span></div>{(formStatus === "success" || formStatus === "error") && <p className={`form-feedback ${formStatus === "success" ? "is-ready" : "is-error"}`} role={formStatus === "success" ? "status" : "alert"}>{formMessage}</p>}</form></div></section>
       </main>
       <footer className="site-footer"><a className="wordmark" href="#home"><span>Precious</span><strong>Gold</strong></a><p>© {new Date().getFullYear()} Precious Gold · Aspiring nurse</p><a className="back-top" href="#home">Back to top <ArrowUpRight size={14} strokeWidth={1.4} /></a></footer>
     </div>
