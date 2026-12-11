@@ -94,7 +94,7 @@ export default function Home() {
         throw new Error(resultMessage || "Your message could not be sent.");
       }
       setFormStatus("success");
-      setFormMessage(resultMessage || "Your message has been sent successfully.");
+      setFormMessage("Message Sent Successfully! Thank you for reaching out. Precious will review your message and get back to you as soon as possible.");
       form.reset();
     } catch (error) {
       setFormStatus("error");
