@@ -138,7 +138,7 @@ export default function Home() {
             <div className="hero-actions reveal-up delay-4" data-reveal><a className="button button-primary" href="#journey">Explore my journey <MoveRight size={16} strokeWidth={1.5} /></a><a className="button button-quiet" href="#contact">Contact me <ArrowUpRight size={15} strokeWidth={1.5} /></a></div>
           </div>
           <div className="hero-visual reveal-scale" data-reveal>
-            <div className="hero-image-wrap"><img src="images/hero-nurse-stethoscope.webp" alt="Conceptual side-profile silhouette of a nurse with a stethoscope in deep shadow" /><div className="hero-image-wash" /><div className="image-caption">Conceptual nursing image<br />Not a photograph of Precious Gold</div></div>
+            <div className="hero-image-wrap"><img src="images/hero-nurse-stethoscope.webp" alt="Conceptual side-profile silhouette of a nurse with a stethoscope in deep shadow" /><div className="hero-image-wash" /></div>
             <div className="hero-side-note">Aspiring nurse <span /></div>
           </div>
           <a className="scroll-cue" href="#about" aria-label="Scroll to About">Scroll to discover <ArrowDown size={15} strokeWidth={1.5} /></a>
@@ -150,7 +150,7 @@ export default function Home() {
           <div className="section-heading reveal-up" data-reveal><p className="eyebrow">About me</p><h2>The person behind<br /><em>the purpose.</em></h2></div>
           <div className="about-editorial">
             <div className="about-copy reveal-right" data-reveal><p className="lead-copy">I am Precious Gold, an aspiring nurse with a growing passion for healthcare and the meaningful difference compassionate care can make in people's lives.</p><p>As I prepare to begin my nursing education, I look forward to learning, growing and developing the knowledge and values needed for a future in nursing.</p><p>This website represents the beginning of that journey — a place to document the questions, lessons and milestones still ahead.</p><div className="signature-mark"><span>PG</span><i /><small>with intention</small></div></div>
-            <div className="about-art reveal-left" data-reveal><div className="art-frame"><img src="images/architecture-shadow.jpg" alt="Monochrome architectural corridor with sculptural shadows" /><div className="art-overlay" /><span className="art-stamp">PG / 2026</span></div><p className="image-note">Editorial study · light, structure, direction</p></div>
+            <div className="about-art reveal-left" data-reveal><div className="art-frame"><img src="images/architecture-shadow.jpg" alt="Monochrome architectural corridor with sculptural shadows" /><div className="art-overlay" /></div></div>
           </div>
         </section>
 
