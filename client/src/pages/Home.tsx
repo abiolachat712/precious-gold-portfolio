@@ -131,7 +131,7 @@ export default function Home() {
       <main>
         <section className="hero editorial-hero" id="home">
           <div className="hero-copy">
-            <p className="kicker reveal-up" data-reveal><span className="gold-dot" /> Personal portfolio · 2026</p>
+            <p className="kicker reveal-up" data-reveal><span className="gold-dot" /> Personal portfolio</p>
             <h1 className="hero-title reveal-up delay-1" data-reveal><span>Precious</span><em>Gold</em></h1>
             <p className="hero-lede reveal-up delay-2" data-reveal>A heart for care.<br /><span>A purpose for life.</span></p>
             <p className="hero-intro reveal-up delay-3" data-reveal>Welcome to my personal space — a journey shaped by compassion, curiosity and the desire to make a meaningful difference in healthcare.</p>
