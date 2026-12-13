@@ -93,7 +93,7 @@ export default function Home() {
     payload.append("replyto", email);
     payload.append("subject", String(formData.get("subject") || ""));
     payload.append("message", String(formData.get("message") || ""));
-    payload.append("from_name", "Precious Gold Portfolio");
+    payload.append("from_name", "La Vida Dorada Portfolio");
     const botcheck = formData.get("botcheck");
     if (botcheck) payload.append("botcheck", String(botcheck));
 
@@ -121,7 +121,7 @@ export default function Home() {
     <div className="site-shell">
       <div className="grain" aria-hidden="true" />
       <header className="site-header">
-        <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Precious Gold home"><span>Precious</span><strong>Gold</strong></a>
+        <a className="wordmark" href="#home" onClick={closeMenu} aria-label="La Vida Dorada home"><span>La Vida</span><strong>Dorada</strong></a>
         <nav id="primary-navigation" className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Primary navigation">
           {navItems.map((item) => <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>)}
         </nav>
@@ -132,7 +132,7 @@ export default function Home() {
         <section className="hero editorial-hero" id="home">
           <div className="hero-copy">
             <p className="kicker reveal-up" data-reveal><span className="gold-dot" /> Personal portfolio</p>
-            <h1 className="hero-title reveal-up delay-1" data-reveal><span>Precious</span><em>Gold</em></h1>
+            <h1 className="hero-title reveal-up delay-1" data-reveal><span>La Vida</span><em>Dorada</em></h1>
             <p className="hero-lede reveal-up delay-2" data-reveal>A heart for care.<br /><span>A purpose for life.</span></p>
             <p className="hero-intro reveal-up delay-3" data-reveal>Welcome to my personal space — a journey shaped by compassion, curiosity and the desire to make a meaningful difference in healthcare.</p>
             <div className="hero-actions reveal-up delay-4" data-reveal><a className="button button-primary" href="#journey">Explore my journey <MoveRight size={16} strokeWidth={1.5} /></a><a className="button button-quiet" href="#contact">Contact me <ArrowUpRight size={15} strokeWidth={1.5} /></a></div>
@@ -149,7 +149,7 @@ export default function Home() {
         <section className="section about-section" id="about">
           <div className="section-heading reveal-up" data-reveal><p className="eyebrow">About me</p><h2>The person behind<br /><em>the purpose.</em></h2></div>
           <div className="about-editorial">
-            <div className="about-copy reveal-right" data-reveal><p className="lead-copy">I am Precious Gold, an aspiring nurse with a growing passion for healthcare and the meaningful difference compassionate care can make in people's lives.</p><p>As I prepare to begin my nursing education, I look forward to learning, growing and developing the knowledge and values needed for a future in nursing.</p><p>This website represents the beginning of that journey — a place to document the questions, lessons and milestones still ahead.</p><div className="signature-mark"><span>PG</span><i /><small>with intention</small></div></div>
+            <div className="about-copy reveal-right" data-reveal><p className="lead-copy">I am Precious Gold, an aspiring nurse with a growing passion for healthcare and the meaningful difference compassionate care can make in people's lives.</p><p>As I prepare to begin my nursing education, I look forward to learning, growing and developing the knowledge and values needed for a future in nursing.</p><p>This website represents the beginning of that journey — a place to document the questions, lessons and milestones still ahead.</p><div className="signature-mark"><span>LVD</span><i /><small>with intention</small></div></div>
             <div className="about-art reveal-left" data-reveal><div className="art-frame"><img src="images/architecture-shadow.jpg" alt="Monochrome architectural corridor with sculptural shadows" /><div className="art-overlay" /></div></div>
           </div>
         </section>
@@ -175,7 +175,7 @@ export default function Home() {
 
         <section className="contact-section" id="contact"><div className="contact-deco" aria-hidden="true"><span /></div><div className="section contact-grid"><div className="contact-copy reveal-left" data-reveal><p className="eyebrow">Contact</p><h2>Let's start<br /><em>a conversation.</em></h2><p className="contact-lede">For thoughtful questions, kind words or a note about the road ahead.</p><div className="contact-footer-note"><span className="gold-dot" /> General personal contact · not a clinical or appointment service</div></div><form className="contact-form reveal-right" data-reveal onSubmit={handleSubmit} noValidate><div className="form-row"><label htmlFor="full-name">Full name</label><input id="full-name" name="full-name" type="text" autoComplete="name" placeholder="Your name" required /></div><div className="form-row"><label htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></div><div className="form-row"><label htmlFor="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What would you like to say?" required /></div><div className="form-row"><label htmlFor="message">Message</label><textarea id="message" name="message" rows={4} placeholder="Write a thoughtful note..." required /></div><input name="botcheck" type="checkbox" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} /><div className="form-submit-row"><button className="button button-primary" type="submit" disabled={formStatus === "sending"}>{formStatus === "sending" ? "Sending..." : "Send Message"} <MoveRight size={16} strokeWidth={1.5} /></button><span className="form-disclaimer">Messages are sent securely.</span></div>{(formStatus === "success" || formStatus === "error") && <p className={`form-feedback ${formStatus === "success" ? "is-ready" : "is-error"}`} role={formStatus === "success" ? "status" : "alert"}>{formMessage}</p>}</form></div></section>
       </main>
-      <footer className="site-footer"><a className="wordmark" href="#home"><span>Precious</span><strong>Gold</strong></a><p>© {new Date().getFullYear()} Precious Gold · Aspiring nurse</p><a className="back-top" href="#home">Back to top <ArrowUpRight size={14} strokeWidth={1.4} /></a></footer>
+      <footer className="site-footer"><a className="wordmark" href="#home"><span>La Vida</span><strong>Dorada</strong></a><p>© {new Date().getFullYear()} La Vida Dorada · Aspiring nurse</p><a className="back-top" href="#home">Back to top <ArrowUpRight size={14} strokeWidth={1.4} /></a></footer>
     </div>
   );
 }
