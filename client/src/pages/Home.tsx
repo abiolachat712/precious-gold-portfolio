@@ -80,8 +80,8 @@ export default function Home() {
     const formData = new FormData(form);
     const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
-      setFormStatus("error");
-      setFormMessage("The contact form is not configured yet. Please try again later.");
+      setFormStatus("idle");
+      setFormMessage("");
       return;
     }
 
